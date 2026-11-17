@@ -1,0 +1,248 @@
+Generate HTML report
+Save issue-analysis.html inside the Jira-specific folder.
+Return report location
+Provide the folder and HTML file location, plus a concise analysis summary.
+2. Recommended folder structure
+Assuming your base directory is Jira-Analysis:
+Jira-Analysis/
+│
+├── PAY-12345/
+│   └── issue-analysis.html
+│
+├── PAY-12346/
+│   └── issue-analysis.html
+│
+└── PAY-12347/
+    └── issue-analysis.html
+2 Issue Autopsy & Reproduction Technical investigation, evidence and reproduction steps
+3 Root Cause Analysis Confirmed root cause or ranked hypotheses
+4 Possible Safe Fixes Maximum 2 solutions, with rationale
+5 Environment Compatibility Why the fixes fit the existing architecture and technology
+ stack
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jira Issue Analysis - {{JIRA_ID}}</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+  color: #263238;
+  line-height: 1.6;
+  background: #f7f9fc;
+}
+header, section {
+  background: white;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+}
+h1 { color: #17365d; }
+h2 {
+  color: #174a7e;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+}
+.meta { color: #657080; font-size: 13px; }
+.solution {
+  border-left: 4px solid #31836a;
+  padding: 12px 16px;
+  background: #f4faf7;
+  margin: 12px 0;
+}
+.warning {
+  border-left: 4px solid #d69a32;
+  padding: 12px 16px;
+  background: #fff9ed;
+}
+table { width: 100%; border-collapse: collapse; }
+td, th {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+th { background: #edf2f7; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>{{JIRA_ID}} - Issue Analysis</h1>
+<p><strong>Title:</strong> {{ISSUE_TITLE}}</p>
+<p class="meta">
+Status: {{STATUS}} |
+Priority: {{PRIORITY}} |
+Assignee: {{ASSIGNEE}}
+</p>
+<p class="meta">
+Analysis Date: {{DATE}} |
+Revision: {{REVISION}}
+</p>
+</header>
+
+<section>
+<h2>1. Issue Summary</h2>
+<p><strong>Problem:</strong> {{PROBLEM}}</p>
+<p><strong>Expected Behaviour:</strong> {{EXPECTED}}</p>
+<p><strong>Actual Behaviour:</strong> {{ACTUAL}}</p>
+<p><strong>Business / Technical Impact:</strong> {{IMPACT}}</p>
+</section>
+
+<section>
+<h2>2. Issue Autopsy & Reproduction</h2>
+<h3>Technical Investigation</h3>
+<p>{{INVESTIGATION_FINDINGS}}</p>
+
+<h3>Steps to Reproduce</h3>
+<ol>
+<li>{{STEP_1}}</li>
+<li>{{STEP_2}}</li>
+<li>{{STEP_3}}</li>
+</ol>
+
+<h3>Evidence</h3>
+<ul>
+<li>Relevant logs: {{LOGS}}</li>
+<li>Code references: {{CODE_REFERENCES}}</li>
+<li>Jira comments / attachments: {{EVIDENCE}}</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Root Cause Analysis</h2>
+<p><strong>Finding:</strong> {{ROOT_CAUSE}}</p>
+<p><strong>Confidence:</strong> {{CONFIDENCE}}</p>
+<p><strong>Supporting Evidence:</strong> {{ROOT_CAUSE_EVIDENCE}}</p>
+<p><strong>Unverified Assumptions:</strong> {{ASSUMPTIONS}}</p>
+</section>
+
+<section>
+<h2>4. Possible Safe Fixes</h2>
+
+<div class="solution">
+<h3>Option 1 - Recommended Fix</h3>
+<p><strong>Approach:</strong> {{FIX_1}}</p>
+<p><strong>Implementation:</strong> {{IMPLEMENTATION_1}}</p>
+<p><strong>Advantages:</strong> {{ADVANTAGES_1}}</p>
+<p><strong>Risks:</strong> {{RISKS_1}}</p>
+</div>
+
+<div class="solution">
+<h3>Option 2 - Alternative Fix</h3>
+<p><strong>Approach:</strong> {{FIX_2}}</p>
+<p><strong>Implementation:</strong> {{IMPLEMENTATION_2}}</p>
+<p><strong>Advantages:</strong> {{ADVANTAGES_2}}</p>
+<p><strong>Risks:</strong> {{RISKS_2}}</p>
+</div>
+
+</section>
+
+<section>
+<h2>5. Environment Compatibility</h2>
+<p><strong>Existing Architecture:</strong> {{ARCHITECTURE}}</p>
+<p><strong>Technology / Framework:</strong> {{TECH_STACK}}</p>
+<p><strong>Compatibility:</strong> {{COMPATIBILITY}}</p>
+<p><strong>Why Recommended Fix Fits:</strong> {{ENVIRONMENT_RATIONALE}}</p>
+<p><strong>Dependencies / Constraints:</strong> {{DEPENDENCIES}}</p>
+</section>
+
+<section>
+<h2>6. Validation & Regression</h2>
+<table>
+<tr>
+<th>Test Scenario</th>
+<th>Expected Result</th>
+<th>Status</th>
+</tr>
+<tr>
+<td>{{TEST_1}}</td>
+<td>{{EXPECTED_1}}</td>
+<td>{{TEST_STATUS_1}}</td>
+</tr>
+<tr>
+<td>{{TEST_2}}</td>
+<td>{{EXPECTED_2}}</td>
+<td>{{TEST_STATUS_2}}</td>
+</tr>
+</table>
+<p><strong>Regression Risks:</strong> {{REGRESSION_RISKS}}</p>
+</section>
+
+<section>
+<h2>7. Conclusion & Recommendation</h2>
+<p><strong>Recommended Option:</strong> {{RECOMMENDATION}}</p>
+<p><strong>Reason:</strong> {{RECOMMENDATION_REASON}}</p>
+<p><strong>Remaining Unknowns:</strong> {{OPEN_QUESTIONS}}</p>
+<p><strong>Next Steps:</strong> {{NEXT_STEPS}}</p>
+</section>
+
+<footer class="meta">
+<p>Generated using Jira MCP Analysis Workflow.</p>
+<p>Source: {{JIRA_URL}}</p>
+<p>Last Updated: {{UPDATED_AT}}</p>
+</footer>
+
+</body>
+</html>
+5. Instructions for your Jira MCP agent
+I would use the following as the permanent workflow instruction:
+
+Jira Issue Analysis & Documentation Protocol
+
+When I provide a Jira issue ID, perform the following workflow.
+
+1. Jira Investigation
+
+- Retrieve issue details using Jira MCP.
+- Inspect descriptions, comments, attachments, issue history and linked issues.
+- Investigate relevant technical information available through the connected tools.
+- Independently validate the reported problem.
+- Do not assume the reporter's diagnosis is correct.
+
+2. Technical Analysis
+
+- Identify the actual problem and expected behaviour.
+- Provide reproducible steps.
+- Investigate possible root causes.
+- Separate confirmed facts from assumptions.
+- Propose a maximum of TWO safe fixes.
+- Explain implementation, trade-offs and why each fix fits the existing environment.
+- Prefer minimal changes over unnecessary architectural modifications.
+- Never invent code references, logs or test results.
+
+3. Documentation
+
+- Use the configured Jira analysis base directory.
+- Create a folder named after the Jira issue ID if it does not exist.
+- Generate "issue-analysis.html" inside that folder.
+- Use the standard seven-section HTML template.
+- Include timestamps, Jira source links and revision information.
+- If a previous report exists, preserve historical findings and update the report with new findings.
+- Do not overwrite existing investigation history.
+
+4. Output
+
+Return:
+
+1. Jira issue ID and title.
+2. Short root-cause summary.
+3. Recommended fix.
+4. Confidence and unresolved questions.
+5. Exact folder and HTML report location.
+
+Important
+
+The task is not complete until the HTML file has been successfully created and verified. If Jira access, filesystem access or required evidence is unavailable, explicitly report the limitation.
+
+
+6 Validation & Regression Test cases, edge cases and regression risks
+7 Conclusion & Recommendation Preferred fix, confidence and remaining unknowns
+One important distinction: Never present a suspected root cause as confirmed. Clearly distinguish Jira evidence, independently verified findings and hypotheses.
+4. HTML template
+Here is the reusable template I recommend. It is intentionally lightweight, self-contained and requires no external CSS or JavaScript libraries.
