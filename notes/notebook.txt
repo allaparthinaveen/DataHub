@@ -1,0 +1,37 @@
+# Handwritten Notebook Documentation Style
+
+When asked to create documentation, write ONE self-contained HTML file (no external images, no JS frameworks) in ./output/.
+
+## Page and look
+- A4 pages: `@page { size: A4; margin: 0 }`, each page a `.page` div with `page-break-after: always`.
+- Cream ruled-paper background using CSS `repeating-linear-gradient`; spiral-binding dashes down the left edge; double blue border.
+- Google Fonts: "Caveat" for headings, "Patrick Hand" for body.
+- Header: "<TITLE> HANDBOOK" in a blue boxed title, page counter "n/N" top right.
+- Section titles in boxed blue headings, ★ bullets, blue and red ink colours.
+
+## Required content on each page
+1. Short definition ("What is ...?")
+2. A diagram as inline SVG: rounded boxes, dashed group borders, labelled arrows with arrowheads, nothing overflowing the page
+3. A step or flow strip
+4. A bordered "Component / Purpose" style table
+5. A "★ Key Takeaway" bar at the bottom
+
+## Rules
+- Keep text accurate; do not invent facts. Mark unknowns as "TODO".
+- Make sure no element is cut off at page boundaries.
+- Also write ./output/style-check.md listing any page you think overflows.
+
+
+.Gemini/commands/notebook.toml
+description = "Generate a handwritten-notebook style HTML doc"
+prompt = """
+Follow the notebook style in GEMINI.md.
+
+Topic and instructions: {{args}}
+
+Steps:
+1. First write an outline to ./output/outline.md (page titles plus the key facts per page). 
+2. Then create ./output/notebook.html with one page per outline item.
+3. Read the file back and check for overflowing text or diagrams. Fix any problems.
+"""
+
